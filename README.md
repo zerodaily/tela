@@ -76,14 +76,6 @@ https://github.com/user-attachments/assets/1b885fd9-0c3f-4fc9-81fa-c212235230ae
 
 https://github.com/user-attachments/assets/ff8f71cd-9d7a-4020-abe4-1534e8635baf
 
-#### RTX 2080 Ti · H3 480p / 2080 Ti · H3 原生 480p
-
-https://github.com/user-attachments/assets/1b885fd9-0c3f-4fc9-81fa-c212235230ae
-
-#### RTX 2080 Ti · H3 480p + RelayVSR ×2 / 2080 Ti · H3 480p + RelayVSR ×2
-
-https://github.com/user-attachments/assets/ff8f71cd-9d7a-4020-abe4-1534e8635baf
-
 #### Native 480p · 832 × 480 / 原生 480p
 
 https://github.com/user-attachments/assets/dbbbafb7-908b-4409-b13e-18447607c041

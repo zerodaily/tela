@@ -46,7 +46,8 @@ All samples below were rendered on the NAS RTX 2060. Each clip is 10.125 seconds
 |---|---|---|
 | Native 480p | 832 × 480 | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-480p.mp4) |
 | Native 720 profile | 1280 × 704 | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-720p.mp4) |
-| 480p + RelayVSR ×2 | 1664 × 960 · 8.3 min measured pipeline | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
+| 480p + RelayVSR ×2 · controlled CLI | 1664 × 960 · 8.3 min | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p-cli.mp4) |
+| 480p + RelayVSR ×2 · persistent service | 1664 × 960 · 9.1 min | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
 | 720 profile + RelayVSR ×2 | 2560 × 1408 · 28.4 min measured pipeline | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-720p-to-2k.mp4) |
 
 ### NAS workflow
@@ -105,7 +106,8 @@ NAS RTX 2060 12GB 实测，同一组 10.125 秒生成任务（243 帧、24 fps�
 |---|---|---|
 | 原生 480p | 832 × 480 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-480p.mp4) |
 | 原生 720 profile | 1280 × 704 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-720p.mp4) |
-| 480p + RelayVSR ×2 | 1664 × 960 · 实测链路 8.3 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
+| 480p + RelayVSR ×2 · 对照 CLI | 1664 × 960 · 8.3 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p-cli.mp4) |
+| 480p + RelayVSR ×2 · 常驻服务 | 1664 × 960 · 9.1 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
 | 720 profile + RelayVSR ×2 | 2560 × 1408 · 实测链路 28.4 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-720p-to-2k.mp4) |
 
 ### NAS 使用

@@ -2,7 +2,7 @@
 
 [English](#english) · [简体中文](#简体中文) · [Upstream Tela project](https://github.com/sfumato-ai/tela)
 
-This fork records a Turing (`sm_75`) build and deployment profile for **RTX 2060 12GB** and **RTX 2080 Ti 22GB**. The NAS production path is **MiniMax H3 video generation + RelayVSR ×2**. The 2080 Ti work is still experimental; see the exact validation status below.
+This fork records a Turing (`sm_75`) build and deployment profile for **RTX 2060 12GB** and **RTX 2080 Ti 22GB**. The NAS production path is **MiniMax H3 video generation + RelayVSR ×2**. A local 2080 Ti run now completes that 10-second path too, while the broader Turing GPU suite remains partial.
 
 Tela's full product overview, upstream features, and canonical documentation live in the [upstream Tela README](https://github.com/sfumato-ai/tela#readme). This fork keeps its own README focused on our hardware tests, measured timings, and demos.
 
@@ -11,7 +11,7 @@ Tela's full product overview, upstream features, and canonical documentation liv
 ### What this fork adds
 
 - A tested NAS workflow for running Tela on an **RTX 2060 12GB** with RelayVSR ×2.
-- A `sm_75` source-build record for the **RTX 2080 Ti 22GB**, including the kernels tested and the remaining end-to-end blockers.
+- A tested `sm_75` source-build and 10-second H3 + RelayVSR demo for the **RTX 2080 Ti 22GB**, plus the remaining GPU-test failures.
 - A NAS wrapper fixed to RelayVSR, plus public MP4 demos and measured timings.
 
 The upstream project currently lists `sm_75` / RTX 20-series GPUs as unsupported. These results are local experiments and do not change upstream's support status.
@@ -21,9 +21,9 @@ The upstream project currently lists `sm_75` / RTX 20-series GPUs as unsupported
 | GPU | Status | Evidence |
 |---|---|---|
 | RTX 2060 12GB · NAS · `sm_75` | **End-to-end video path verified** | 10.125 s / 243-frame H3 generation, followed by RelayVSR ×2; output audio, 24 fps, and duration preserved. |
-| RTX 2080 Ti 22GB · Windows · `sm_75` | **Experimental / partial** | Built a local `sm_75` binary and verified its cubin. Ten selected GPU test groups passed. Full H3 video generation has not been verified. |
+| RTX 2080 Ti 22GB · Windows · `sm_75` | **End-to-end path verified; broader suite partial** | H3 generated 10.125 s / 243 frames at 832 × 480; RelayVSR ×2 produced 1664 × 960. Runtime used the INT8 ConvRot text encoder and `--spark off`. |
 
-The 2080 Ti run is blocked by the available text encoder being incompatible with that GPU and a Spark attention path requiring more opt-in shared memory than the device provides. We therefore publish no 2080 Ti end-to-end speed or video demo yet.
+The 2080 Ti build still reports `untested` in `tela doctor`, and the full L0 GPU suite is not green: 44/56 passed, 10 failed, and 2 architecture-specific FP4 tests skipped. The verified H3 path uses `--spark off`; Spark reblock tests still exceed this GPU's opt-in shared-memory limit.
 
 ### RTX 2060 performance
 
@@ -38,9 +38,29 @@ Measured on the NAS RTX 2060 12GB with the same 10.125-second prompt job (243 fr
 
 The 480p + ×2 path finished about **2.9× sooner** than native 720p and produced a larger pixel grid. Because the two H3 generations have different compositions, this is a throughput comparison, not a same-frame quality comparison. A separate persistent-service run completed the 480p + ×2 job in **544.1 s (9.1 min)**.
 
+### RTX 2080 Ti performance
+
+Measured on the local RTX 2080 Ti 22GB using the same prompt, seed, 8-step LoRA, 832 × 480 size, 243 frames, and `--spark off`. The run used `--quant text=int8`, `--vram-budget 18gb`, and `--ram-budget 12gb`; the text prompt was already cached from the smoke test.
+
+| Stage | Wall time | Tela stage timings | Output |
+|---|---:|---:|---|
+| H3 generation | **283.7 s** | 221.4 s total: DiT 205.1 s, VAE 14.2 s, encode 0.35 s | 832 × 480 · 10.125 s |
+| RelayVSR ×2 | **71.1 s** | 66.6 s total: DiT 29.3 s, VAE 37.3 s | 1664 × 960 |
+| H3 + RelayVSR ×2 | **354.8 s · 5.9 min** | End-to-end wall time | 1664 × 960 · 24 fps |
+
+The NAS RTX 2060's two-pass CLI run took 500.1 s, so this 2080 Ti run was about **1.4× faster end to end**. It is not a strict GPU-only comparison: the 2060 run used an NVFP4 text encoder and a 7 GB VRAM budget; the 2080 Ti run used an INT8 text encoder and an 18 GB VRAM budget. A cold 22-frame smoke run on the 2080 Ti spent 48.7 s encoding the prompt; the 10-second run reused that cached encoding.
+
 ### Demo videos / Demo 视频
 
-Each link below is an inline GitHub video player. All clips were rendered on the NAS RTX 2060; each is 10.125 seconds, 24 fps, and includes audio. / 以下链接会直接显示 GitHub 视频播放器。样片均由 NAS RTX 2060 渲染，时长 10.125 秒、24 fps，并包含音频。
+Each link below is an inline GitHub video player. The 2060 samples were rendered on the NAS; the 2080 Ti samples were rendered locally. The H3 generations are 10.125 seconds / 243 frames at 24 fps. RelayVSR keeps all 243 video frames and the audio track; its MP4 container duration may include AAC padding. / 以下链接会直接显示 GitHub 视频播放器。2060 样片在 NAS 上生成，2080 Ti 样片在本机生成。H3 原片为 10.125 秒、243 帧、24 fps；RelayVSR 保留全部视频帧和音轨，MP4 容器时长可能包含 AAC padding。
+
+#### RTX 2080 Ti · H3 480p / 2080 Ti · H3 原生 480p
+
+https://github.com/user-attachments/assets/1b885fd9-0c3f-4fc9-81fa-c212235230ae
+
+#### RTX 2080 Ti · H3 480p + RelayVSR ×2 / 2080 Ti · H3 480p + RelayVSR ×2
+
+https://github.com/user-attachments/assets/ff8f71cd-9d7a-4020-abe4-1534e8635baf
 
 #### Native 480p · 832 × 480 / 原生 480p
 
@@ -76,14 +96,14 @@ See [`scripts/nas/README.md`](scripts/nas/README.md) for model paths and the `TE
 
 ### 项目定位
 
-这个 fork 记录并整理了 Tela 在 **RTX 2060 12GB** 和 **RTX 2080 Ti 22GB** 上的 Turing（`sm_75`）构建与运行实测。NAS 上已经跑通的生产链路是 **MiniMax H3 生成视频 + RelayVSR ×2 超分**；2080 Ti 仍处于实验阶段，具体状态见下表。
+这个 fork 记录并整理了 Tela 在 **RTX 2060 12GB** 和 **RTX 2080 Ti 22GB** 上的 Turing（`sm_75`）构建与运行实测。NAS 生产链路已跑通；本机 2080 Ti 也完成了 10 秒的 **MiniMax H3 生成 + RelayVSR ×2 超分**。Turing 的完整 GPU 测试仍未全通过，详见下表。
 
 Tela 的完整项目介绍、上游功能和正式文档请看[上游 Tela README](https://github.com/sfumato-ai/tela#readme)。这里不重复上游简介，只记录我们自己的显卡适配状态、实测性能和 demo。
 
 ### 这个 fork 维护的内容
 
 - NAS RTX 2060 12GB 上已验证的 Tela + RelayVSR ×2 工作流。
-- Windows RTX 2080 Ti 22GB 的 `sm_75` 源码构建记录、已测内核和端到端阻塞项。
+- Windows RTX 2080 Ti 22GB 的 `sm_75` 源码构建、10 秒 H3 + RelayVSR demo 和剩余 GPU 测试失败项。
 - 固定使用 RelayVSR 的 NAS 脚本、公开 MP4 demo 和实测耗时。
 
 上游目前将 `sm_75` / RTX 20 系列标记为不支持。以下结果是本地实验验证，**不代表上游已经正式支持 Turing**。
@@ -93,9 +113,9 @@ Tela 的完整项目介绍、上游功能和正式文档请看[上游 Tela READM
 | 显卡 | 状态 | 实测证据 |
 |---|---|---|
 | RTX 2060 12GB · NAS · `sm_75` | **完整视频链路已跑通** | H3 生成 10.125 秒 / 243 帧，再接 RelayVSR ×2；音频、24 fps 和时长均保留。 |
-| RTX 2080 Ti 22GB · Windows · `sm_75` | **实验性 / 部分验证** | 已构建本地 `sm_75` 版本并确认包含对应 cubin；10 组已选 GPU 内核测试通过。H3 完整视频生成尚未验证。 |
+| RTX 2080 Ti 22GB · Windows · `sm_75` | **端到端链路已验证，完整套件仍部分通过** | H3 生成 10.125 秒 / 243 帧、832 × 480，再由 RelayVSR ×2 输出 1664 × 960。运行使用 INT8 ConvRot 文本编码器，并关闭 Spark。 |
 
-2080 Ti 当前卡在两处：本机可用的文本编码器与该显卡不兼容；Spark 注意力路径需要的 opt-in shared memory 超出设备能力。因此目前没有 2080 Ti 的端到端速度数据或视频 demo。
+2080 Ti 构建在 `tela doctor` 中仍标为 `untested`，完整 L0 GPU 套件也没有全绿：56 项中 44 项通过、10 项失败、2 项 FP4 测试跳过。已验证的 H3 流程使用 `--spark off`；Spark reblock 测试仍超过该卡可申请的共享内存上限。
 
 ### RTX 2060 性能
 
@@ -110,9 +130,21 @@ NAS RTX 2060 12GB 实测，同一组 10.125 秒生成任务（243 帧、24 fps�
 
 480p + ×2 比原生 720p **快约 2.9 倍**，输出像素尺寸更大。但两档生成的构图不同，所以这个数字对比的是生产耗时，不是同一帧的画质差异。另一次使用常驻服务跑完整 480p + ×2 流程，实测 **544.1 秒（9.1 分钟）**。
 
+### RTX 2080 Ti 性能
+
+本机 RTX 2080 Ti 实测使用同一 prompt、seed、8 步 LoRA、832 × 480、243 帧，并关闭 Spark。运行配置为 `--quant text=int8`、`--vram-budget 18gb`、`--ram-budget 12gb`；10 秒测试复用了冒烟测试生成的文本缓存。
+
+| 阶段 | 墙钟耗时 | Tela 阶段计时 | 输出 |
+|---|---:|---:|---|
+| H3 生成 | **283.7 秒** | 内部总计 221.4 秒：DiT 205.1 秒、VAE 14.2 秒、编码 0.35 秒 | 832 × 480 · 10.125 秒 |
+| RelayVSR ×2 | **71.1 秒** | 内部总计 66.6 秒：DiT 29.3 秒、VAE 37.3 秒 | 1664 × 960 |
+| H3 + RelayVSR ×2 | **354.8 秒 · 5.9 分钟** | 完整链路墙钟耗时 | 1664 × 960 · 24 fps |
+
+NAS RTX 2060 两步 CLI 实测为 500.1 秒，因此本次 2080 Ti 完整链路约**快 1.4 倍**。这不是纯 GPU 同配置对比：2060 使用 NVFP4 文本编码器和 7GB 显存预算，2080 Ti 使用 INT8 文本编码器和 18GB 显存预算。2080 Ti 的 22 帧冷启动冒烟测试中，文本编码耗时 48.7 秒；10 秒测试复用了该编码缓存。
+
 ### Demo 视频
 
-本页面上方的 **Demo videos / Demo 视频** 区块已经内嵌五段播放器，直接点播放即可。/ Five inline players are embedded in the **Demo videos / Demo 视频** section above.
+本页面上方的 **Demo videos / Demo 视频** 区块已经内嵌七段播放器，2060 和 2080 Ti 的样片都可直接点播放。/ Seven inline players for both GPUs are embedded in the **Demo videos / Demo 视频** section above.
 
 ### NAS 使用
 

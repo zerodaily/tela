@@ -38,17 +38,29 @@ Measured on the NAS RTX 2060 12GB with the same 10.125-second prompt job (243 fr
 
 The 480p + ×2 path finished about **2.9× sooner** than native 720p and produced a larger pixel grid. Because the two H3 generations have different compositions, this is a throughput comparison, not a same-frame quality comparison. A separate persistent-service run completed the 480p + ×2 job in **544.1 s (9.1 min)**.
 
-### Demo videos
+### Demo videos / Demo 视频
 
-All samples below were rendered on the NAS RTX 2060. Each clip is 10.125 seconds, 24 fps, and includes audio.
+Each link below is an inline GitHub video player. All clips were rendered on the NAS RTX 2060; each is 10.125 seconds, 24 fps, and includes audio. / 以下链接会直接显示 GitHub 视频播放器。样片均由 NAS RTX 2060 渲染，时长 10.125 秒、24 fps，并包含音频。
 
-| Demo | Result | MP4 |
-|---|---|---|
-| Native 480p | 832 × 480 | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-480p.mp4) |
-| Native 720 profile | 1280 × 704 | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-720p.mp4) |
-| 480p + RelayVSR ×2 · controlled CLI | 1664 × 960 · 8.3 min | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p-cli.mp4) |
-| 480p + RelayVSR ×2 · persistent service | 1664 × 960 · 9.1 min | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
-| 720 profile + RelayVSR ×2 | 2560 × 1408 · 28.4 min measured pipeline | [Watch](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-720p-to-2k.mp4) |
+#### Native 480p · 832 × 480 / 原生 480p
+
+https://github.com/user-attachments/assets/dbbbafb7-908b-4409-b13e-18447607c041
+
+#### Native 720 profile · 1280 × 704 / 原生 720 profile
+
+https://github.com/user-attachments/assets/377bdd24-d98c-4e5b-bdf6-ed8ed7213122
+
+#### 480p + RelayVSR ×2 · controlled CLI · 8.3 min / 对照 CLI · 8.3 分钟
+
+https://github.com/user-attachments/assets/a22c579f-d3f3-4c32-b74b-b9a9de0a309d
+
+#### 480p + RelayVSR ×2 · persistent service · 9.1 min / 常驻服务 · 9.1 分钟
+
+https://github.com/user-attachments/assets/b4f4c941-87ae-41fc-9db9-1d6e936a17f2
+
+#### 720 profile + RelayVSR ×2 · 2560 × 1408 · 28.4 min / 28.4 分钟
+
+https://github.com/user-attachments/assets/5a3aa601-d5be-44da-881a-a1ac8e32a22a
 
 ### NAS workflow
 
@@ -100,15 +112,7 @@ NAS RTX 2060 12GB 实测，同一组 10.125 秒生成任务（243 帧、24 fps�
 
 ### Demo 视频
 
-以下样片均由 NAS RTX 2060 生成，时长 10.125 秒、24 fps，并保留音频。
-
-| Demo | 输出规格 | MP4 |
-|---|---|---|
-| 原生 480p | 832 × 480 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-480p.mp4) |
-| 原生 720 profile | 1280 × 704 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-native-720p.mp4) |
-| 480p + RelayVSR ×2 · 对照 CLI | 1664 × 960 · 8.3 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p-cli.mp4) |
-| 480p + RelayVSR ×2 · 常驻服务 | 1664 × 960 · 9.1 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-480p-to-960p.mp4) |
-| 720 profile + RelayVSR ×2 | 2560 × 1408 · 实测链路 28.4 分钟 | [观看](https://github.com/zerodaily/tela/releases/download/nas-gpu-demos-v1/rtx2060-relayvsr-720p-to-2k.mp4) |
+本页面上方的 **Demo videos / Demo 视频** 区块已经内嵌五段播放器，直接点播放即可。/ Five inline players are embedded in the **Demo videos / Demo 视频** section above.
 
 ### NAS 使用
 
